@@ -54,7 +54,7 @@ jobs:
           cp docs/install.sh frontend-demo/dist/install.sh
           cp docs/favicon.svg frontend-demo/dist/favicon.svg
 
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: frontend-demo/dist
 
