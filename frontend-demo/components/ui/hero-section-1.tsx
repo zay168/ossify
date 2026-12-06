@@ -10,6 +10,7 @@ import {
 
 import { AnimatedGroup } from "@/components/ui/animated-group";
 import { AnimatedTextCycleDemo } from "@/components/ui/animated-text-cycle-demo";
+import BorderGlow from "@/components/ui/border-glow";
 import { Button } from "@/components/ui/button";
 import { FlickeringFooter } from "@/components/ui/flickering-footer";
 import { cn } from "@/lib/utils";
@@ -108,6 +109,22 @@ const scaffoldPreview = [
 ];
 
 const installHost = "https://ossify-react.netlify.app";
+const cardGlowColors = ["#8be0ff", "#f4bf72", "#c084fc"];
+const cardGlowProps = {
+  colors: cardGlowColors,
+  glowColor: "196 100 76",
+  glowRadius: 34,
+  glowIntensity: 0.9,
+  coneSpread: 24,
+  fillOpacity: 0.18,
+};
+
+function SiteGlowCard({
+  className,
+  ...props
+}: React.ComponentProps<typeof BorderGlow>) {
+  return <BorderGlow {...cardGlowProps} className={className} {...props} />;
+}
 
 export function HeroSection() {
   return (
@@ -202,9 +219,9 @@ export function HeroSection() {
                 <div className="relative mt-10 overflow-hidden px-2 sm:mt-12 md:mt-16">
                   <div
                     aria-hidden
-                    className="absolute inset-0 z-10 bg-gradient-to-b from-transparent from-30% to-background"
+                    className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-transparent from-30% to-background"
                   />
-                  <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[1.75rem] bg-background/90 p-4 shadow-[0_30px_80px_rgba(0,0,0,0.35)]">
+                  <SiteGlowCard className="relative mx-auto max-w-6xl rounded-[1.75rem] bg-background/90 p-4 shadow-[0_30px_80px_rgba(0,0,0,0.35)]" glowRadius={46} fillOpacity={0.12}>
                     <div className="relative overflow-hidden rounded-[1.35rem] bg-[linear-gradient(180deg,rgba(10,18,32,0.98),rgba(8,14,24,0.98))] p-4 md:p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
                       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(125,211,252,0.12),transparent_32%),radial-gradient(circle_at_bottom_right,rgba(251,191,36,0.1),transparent_22%)]" />
                       <div className="relative">
@@ -230,7 +247,7 @@ export function HeroSection() {
                         </div>
 
                         <div className="mt-5 grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
-                          <div className="rounded-[1.15rem] bg-black/25 px-4 py-4 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.03),0_10px_30px_rgba(0,0,0,0.12)]">
+                          <SiteGlowCard className="rounded-[1.15rem] bg-black/25 px-4 py-4 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.03),0_10px_30px_rgba(0,0,0,0.12)]" glowRadius={28} fillOpacity={0.14}>
                             <div className="font-mono text-[12px] leading-6 text-slate-300 md:text-[13px]">
                               <div className="text-primary">
                                 PS C:\repo&gt; <span className="text-foreground">ossify audit .</span>
@@ -258,10 +275,10 @@ export function HeroSection() {
                                 current 63 {"->"} estimated 91  |  3 scaffold actions  |  1 manual note
                               </div>
                             </div>
-                          </div>
+                          </SiteGlowCard>
 
                           <div className="grid gap-4">
-                            <div className="rounded-[1.15rem] bg-white/[0.03] p-4 text-left shadow-[0_10px_30px_rgba(0,0,0,0.1)]">
+                            <SiteGlowCard className="rounded-[1.15rem] bg-white/[0.03] p-4 text-left shadow-[0_10px_30px_rgba(0,0,0,0.1)]" glowRadius={26} fillOpacity={0.12}>
                               <p className="text-[11px] uppercase tracking-[0.22em] text-primary">
                                 domain scores
                               </p>
@@ -280,9 +297,9 @@ export function HeroSection() {
                                   </div>
                                 ))}
                               </div>
-                            </div>
+                            </SiteGlowCard>
 
-                            <div className="rounded-[1.15rem] bg-white/[0.03] p-4 text-left shadow-[0_10px_30px_rgba(0,0,0,0.1)]">
+                            <SiteGlowCard className="rounded-[1.15rem] bg-white/[0.03] p-4 text-left shadow-[0_10px_30px_rgba(0,0,0,0.1)]" glowRadius={26} fillOpacity={0.12}>
                               <p className="text-[11px] uppercase tracking-[0.22em] text-primary">
                                 safe scaffolds
                               </p>
@@ -307,12 +324,12 @@ export function HeroSection() {
                                   </div>
                                 ))}
                               </div>
-                            </div>
+                            </SiteGlowCard>
                           </div>
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </SiteGlowCard>
                 </div>
               </div>
             </div>
@@ -326,7 +343,7 @@ export function HeroSection() {
           <div className="mx-auto max-w-6xl px-6">
             <div className="grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
               <AnimatedGroup variants={transitionVariants}>
-                <div className="rounded-[1.75rem] border border-white/10 bg-[linear-gradient(180deg,rgba(14,21,37,0.82),rgba(8,13,24,0.92))] p-8">
+                <SiteGlowCard className="rounded-[1.75rem] border border-white/10 bg-[linear-gradient(180deg,rgba(14,21,37,0.82),rgba(8,13,24,0.92))] p-8" glowRadius={40}>
                   <p className="text-xs uppercase tracking-[0.28em] text-primary">
                     Trust surfaces
                   </p>
@@ -345,7 +362,7 @@ export function HeroSection() {
                     <span>See the install path</span>
                     <ChevronRight className="size-4" />
                   </a>
-                </div>
+                </SiteGlowCard>
               </AnimatedGroup>
 
               <AnimatedGroup
@@ -363,7 +380,12 @@ export function HeroSection() {
                 className="grid gap-4 sm:grid-cols-2"
               >
                 {trustSignals.map((signal) => (
-                  <div key={signal.title} className="border-t border-white/10 pt-4">
+                  <SiteGlowCard
+                    key={signal.title}
+                    className="h-full rounded-[1.15rem] border border-white/10 bg-white/[0.03] p-5 text-left"
+                    glowRadius={26}
+                    fillOpacity={0.12}
+                  >
                     <p className="text-[11px] uppercase tracking-[0.24em] text-primary">
                       {signal.eyebrow}
                     </p>
@@ -373,7 +395,7 @@ export function HeroSection() {
                     <p className="mt-2 text-sm leading-7 text-muted-foreground">
                       {signal.body}
                     </p>
-                  </div>
+                  </SiteGlowCard>
                 ))}
               </AnimatedGroup>
             </div>
@@ -400,18 +422,22 @@ export function HeroSection() {
                   <p className="text-xs uppercase tracking-[0.24em] text-muted-foreground">
                     Windows PowerShell
                   </p>
-                  <code className="mt-3 block overflow-x-auto rounded-2xl bg-black/35 px-4 py-4 text-sm text-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
-                    {`irm ${installHost}/install.ps1 | iex`}
-                  </code>
+                  <SiteGlowCard className="mt-3 rounded-2xl bg-black/35 text-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]" glowRadius={24} fillOpacity={0.12}>
+                    <code className="block overflow-x-auto px-4 py-4 text-sm">
+                      {`irm ${installHost}/install.ps1 | iex`}
+                    </code>
+                  </SiteGlowCard>
                 </div>
 
                 <div>
                   <p className="text-xs uppercase tracking-[0.24em] text-muted-foreground">
                     macOS / Linux
                   </p>
-                  <code className="mt-3 block overflow-x-auto rounded-2xl bg-black/35 px-4 py-4 text-sm text-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
-                    {`curl -fsSL ${installHost}/install.sh | sh`}
-                  </code>
+                  <SiteGlowCard className="mt-3 rounded-2xl bg-black/35 text-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]" glowRadius={24} fillOpacity={0.12}>
+                    <code className="block overflow-x-auto px-4 py-4 text-sm">
+                      {`curl -fsSL ${installHost}/install.sh | sh`}
+                    </code>
+                  </SiteGlowCard>
                 </div>
               </div>
 
